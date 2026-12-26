@@ -1,0 +1,68 @@
+@font-face {
+  font-family: Instrument;
+  src: url("assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root { color-scheme: dark; background: #0c0c0a; color: #f4edde }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow-x: clip;
+  font-family: Instrument, system-ui, sans-serif;
+}
+main {
+  width: min(100vw, 225svh, 2100px);
+  display: grid;
+  grid-template-columns: 100%;
+  place-items: center;
+  container-type: inline-size;
+}
+.mechanism, .message { grid-area: 1 / 1 }
+.mechanism { width: 100%; height: auto; pointer-events: none }
+.compact { display: none }
+.message {
+  text-align: center;
+  margin-bottom: 6%;
+  width: 50%;
+  z-index: 1;
+}
+.brand {
+  display: block;
+  width: 21%;
+  height: auto;
+  margin: 0 auto;
+}
+h1 {
+  margin: .44em 0 0;
+  font-size: 5.6vw;
+  font-size: max(1.5rem, 5.6cqw);
+  letter-spacing: -.064em;
+  font-weight: 540;
+  line-height: 1.06;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 620px) and (orientation: portrait) {
+  main { width: min(96vw, 76svh, 760px); row-gap: min(6svh, 10vw); padding-block: 4svh }
+  .wide { display: none }
+  .compact { display: block; grid-area: 2 / 1 }
+  .message { width: 100%; margin: 0 }
+  .brand { width: 25% }
+  h1 { font-size: 11vw; font-size: max(1.8rem, 11.5cqw); margin-top: .65em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand circle[stroke] { stroke-dasharray: 1; animation: thread 1.4s cubic-bezier(.25,.7,.25,1) backwards }
+  .brand circle:nth-child(2) { animation-delay: 65ms }
+  .brand circle:nth-child(3) { animation-delay: 130ms }
+  .brand circle:nth-child(4) { animation-delay: 195ms }
+  .brand circle:nth-child(5) { animation-delay: 260ms }
+  .platter { transform-box: fill-box; transform-origin: center; animation: wind 4s cubic-bezier(.27,.16,.18,1) backwards }
+  .supply { --start: -132deg }
+  .takeup { --start: -180deg }
+  h1 { animation: settle .84s .2s ease-out backwards }
+  @keyframes thread { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+  @keyframes wind { from { transform: rotate(var(--start)) } to { transform: rotate(0) } }
+  @keyframes settle { from { opacity: .12; transform: translateY(.14em) } to { opacity: 1; transform: none } }
+}
